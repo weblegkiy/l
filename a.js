@@ -1,7 +1,7 @@
-/* Лампа Л 1.0 — https://weblegkiy.github.io/l/a.js */
+/* Лампа Л 1.0.1 — https://weblegkiy.github.io/l/a.js */
 (function (L, $) {
     'use strict';
-    if (!L || !$ || window.legkiyCinema) return;
+    if (!L || !window.Lampa.Listener || !$ || window.legkiyCinema) return;
 
     function clean(s) {
         return String(s || '').replace(/[<>&"{}\x00-\x1f]/g, ' ').trim().slice(0, 140);
@@ -243,5 +243,5 @@
         search();
     }
     L.Listener.follow('full',attach);
-    window.legkiyCinema = '1.0';
+    window.legkiyCinema = '1.0.1';
 })(window.Lampa,window.jQuery || window.$);

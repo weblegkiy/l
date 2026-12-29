@@ -1,4 +1,4 @@
-/* Лампа Л 1.0.1 — https://weblegkiy.github.io/l/a.js */
+/* Лампа Л 1.0.2 — https://weblegkiy.github.io/l/a.js */
 (function (L, $) {
     'use strict';
     if (!L || !window.Lampa.Listener || !$ || window.legkiyCinema) return;
@@ -140,7 +140,7 @@
                 onSelect:function (item) { item.action(); }});
         }
         function display() {
-            label(seasons.length === 1 && !seasons[0][0].number ? 'Онлайн' : 'Серии');
+            label(seasons.length === 1 && !seasons[0][0].number ? 'легкофильм' : 'Серии');
         }
         function fail(reason) {
             busy = pending = false;
@@ -243,5 +243,5 @@
         search();
     }
     L.Listener.follow('full',attach);
-    window.legkiyCinema = '1.0.1';
+    window.legkiyCinema = '1.0.2';
 })(window.Lampa,window.jQuery || window.$);

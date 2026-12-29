@@ -1,4 +1,4 @@
-/* Лампа Л 1.0.2 — https://weblegkiy.github.io/l/a.js */
+/* Лампа Л 1.0.3 — https://weblegkiy.github.io/l/a.js */
 (function (L, $) {
     'use strict';
     if (!L || !window.Lampa.Listener || !$ || window.legkiyCinema) return;
@@ -219,13 +219,14 @@
             function build(x) {
                 var hash = L.Utils.hash(['legkiy',movie.imdb_id || movie.id || name,x.season,x.number].join('/'));
                 return {title:name + (x.number ? ' · S' + x.season + ' E' + x.number : ''),
-                    url:x[key] || x.hls || x.dash,card:movie,subtitles:x.subs,
+                    launch_player:'lampa',url:x[key] || x.hls || x.dash,card:movie,subtitles:x.subs,
                     translate:{tracks:x.audio.map(function (a) { return {language:a}; })},
                     timeline:L.Timeline.view(hash)};
             }
             var list = group.map(build), entry = build(v);
             if (list.length > 1) entry.playlist = list;
             if (movie.id) L.Favorite.add('history',movie,100);
+            if (L.Player.runas) L.Player.runas('lampa');
             L.Player.play(entry);
             L.Player.playlist(list);
         }
@@ -243,5 +244,5 @@
         search();
     }
     L.Listener.follow('full',attach);
-    window.legkiyCinema = '1.0.2';
+    window.legkiyCinema = '1.0.3';
 })(window.Lampa,window.jQuery || window.$);
